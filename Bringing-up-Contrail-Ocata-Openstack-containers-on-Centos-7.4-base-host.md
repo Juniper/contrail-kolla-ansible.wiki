@@ -19,13 +19,7 @@ The steps given below assume a **Centos 7.4** base host.
 5. `git clone https://github.com/Juniper/contrail-kolla-ansible.git`
 
 # Setting required parameters in the inventory
-1. Create the passwords.yml and the globals.yml file as below:
-```shell
-    cd contrail-ansible/kolla-ansible/etc/kolla
-    cp passwords.yml.original passwords.yml
-    cp globals.yml.original globals.yml
-```
-2. Ensure the following parameters are set in globals.yml:
+1. Ensure the following parameters are set in contrail-kolla-ansible/etc/kolla/globals.yml:
 ```yaml
     # This is the IP address where contrail services are running - will be used to configure the contrail neutron plugin
     contrail_api_interface_address: 192.168.10.110
@@ -43,7 +37,7 @@ The steps given below assume a **Centos 7.4** base host.
     keystone_internal_url: '{{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}'
     keystone_public_url: '{{ public_protocol }}://{{ kolla_external_fqdn }}:{{ keystone_public_port }}'
 
-    # Refer to https://github.com/Juniper/contrail-ansible/blob/master/kolla-ansible/ansible/group_vars/all.yml for explanations of each variable. Following parameters might need customization
+    # Refer to https://github.com/Juniper/contrail-kolla-ansible/blob/stable/ocata/ansible/group_vars/all.yml for explanations of each variable. Following parameters might need customization
 
     enable_nova_compute: 'no'
     kolla_external_vip_address: 192.168.1.100
@@ -57,9 +51,14 @@ The steps given below assume a **Centos 7.4** base host.
 1. Refer to the official kolla documentation [here to setup the inventory](https://docs.openstack.org/kolla-ansible/ocata/quickstart.html).
 
 # Running the playbooks
+1. Run the top-level playbook as below which will run all the required playbooks. 
+```shell
+    cd contrail-kolla-ansible/ansible && ansible-playbooks -i inventory/all-in-one all.yml
+```
+## Or if you want more control by running each playbook sequentially as given below: 
 1. Run the bootstrap playbook to setup the host with the required packages etc. to launch the open stack containers
 ```shell
-    cd contrail-ansible/kolla-ansible/ansible
+    cd contrail-kolla-ansible/ansible
     ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=bootstrap-servers kolla-host.yml
 ```
 
