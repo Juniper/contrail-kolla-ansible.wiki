@@ -1,1 +1,1 @@
-Welcome to the contrail-kolla-ansible wiki!
+[Bring up Ocata Openstack on Centos 7.4](https://github.com/Juniper/contrail-kolla-ansible/wiki/Bringing-up-Contrail-Ocata-Openstack-containers-on-Centos-7.4-base-host)
