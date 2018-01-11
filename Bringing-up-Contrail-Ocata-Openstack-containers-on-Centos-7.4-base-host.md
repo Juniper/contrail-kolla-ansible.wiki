@@ -49,12 +49,12 @@ The steps given below assume a **Centos 7.4** base host.
     rabbitmq_user: openstack
 ```
 # Setting up the inventory
-1. Refer to the official kolla documentation [here to setup the inventory](https://docs.openstack.org/kolla-ansible/ocata/quickstart.html).
+1. Refer to the official kolla documentation [here to setup the inventory](https://docs.openstack.org/kolla-ansible/ocata/user/quickstart.html).
 
 # Running the playbooks
 1. Run the top-level playbook as below which will run all the required playbooks. 
 ```shell
-    cd contrail-kolla-ansible/ansible && ansible-playbooks -i inventory/all-in-one all.yml
+    cd contrail-kolla-ansible/ansible && ansible-playbook -i inventory/all-in-one all.yml
 ```
 ## Or if you want more control by running each playbook sequentially as given below: 
 1. Run the bootstrap playbook to setup the host with the required packages etc. to launch the open stack containers
