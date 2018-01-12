@@ -46,6 +46,7 @@ The steps given below assume a **Centos 7.4** base host.
     kolla_internal_vip_address: 192.168.1.50
     network_interface: eth1
     neutron_plugin_agent: opencontrail
+    enable_haproxy: "no"   <--- This is required if a virtual IP is not required for the kolla_internal_vip_address and you have specified an interface IP.
     rabbitmq_user: openstack
 ```
 # Setting up the inventory
@@ -53,6 +54,9 @@ The steps given below assume a **Centos 7.4** base host.
 
 2. In case of nested VMS, the following is required to spawn VMs:
 ```shell
+    mkdir -p /etc/kolla/config/nova/
+    vi /etc/kolla/config/nova/nova-compute.conf
+    ....
     cat /etc/kolla/config/nova/nova-compute.conf
     [libvirt]
     virt_type=qemu
