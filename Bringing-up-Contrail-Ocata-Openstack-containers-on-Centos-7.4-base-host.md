@@ -51,6 +51,13 @@ The steps given below assume a **Centos 7.4** base host.
 # Setting up the inventory
 1. Refer to the official kolla documentation [here to setup the inventory](https://docs.openstack.org/kolla-ansible/ocata/user/quickstart.html).
 
+2. In case of nested VMS, the following is required to spawn VMs:
+```shell
+    cat /etc/kolla/config/nova/nova-compute.conf
+    [libvirt]
+    virt_type=qemu
+```
+
 # Running the playbooks
 1. Run the top-level playbook as below which will run all the required playbooks. 
 ```shell
