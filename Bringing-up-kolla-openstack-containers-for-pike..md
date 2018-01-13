@@ -50,7 +50,7 @@ The steps given below assume a **Centos 7.4** base host.
     rabbitmq_user: openstack
 
     neutron_opencontrail_init_image_full: "192.168.1.1:5000/contrail-openstack-neutron-init:4.1.0.0-6-ocata"
-    compute_opencontrail_init_image_full: "192.168.1.1:5000/contrail-openstack-compute-init:4.1.0.0-6-ocata"
+    nova_compute_opencontrail_init_image_full: "192.168.1.1:5000/contrail-openstack-compute-init:4.1.0.0-6-ocata"
     enable_host_ntp: "no"
     opencontrail_api_server_ip: "192.168.1.60"
     opencontrail_api_server_port: "8082"
