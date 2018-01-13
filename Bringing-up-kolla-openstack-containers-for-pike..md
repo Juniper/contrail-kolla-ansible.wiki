@@ -23,25 +23,10 @@ The steps given below assume a **Centos 7.4** base host.
 # Setting required parameters in the inventory
 1. Ensure the following parameters are set in contrail-kolla-ansible/etc/kolla/globals.yml:
 ```yaml
-    # This is the IP address where contrail services are running - will be used to configure the contrail neutron plugin
-    contrail_api_interface_address: 192.168.1.50
-    # The kolla containers from 4.1 build 8 are pushed into the following registry with the following image tag format - 10.84.22.43:5000/kolla/ubuntu-binary-<service>:4.0.0 So retain the following 5 parameters
-    docker_registry: satellite.englab.juniper.net:5443
-    docker_namespace: kolla
-    kolla_base_distro: ubuntu
-    kolla_install_type: binary    
-    openstack_release: 4.0.0
-
-    # Retain the following - these are workarounds to make kolla openstack talk keystone v2
-    enable_keystone_v3: 'no'
-    keystone_admin_url: '{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}'
-    keystone_admin_user: admin
-    keystone_internal_url: '{{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}'
-    keystone_public_url: '{{ public_protocol }}://{{ kolla_external_fqdn }}:{{ keystone_public_port }}'
+    openstack_release: pike
 
     # Refer to https://github.com/Juniper/contrail-kolla-ansible/blob/stable/ocata/ansible/group_vars/all.yml for explanations of each variable. Following parameters might need customization
-
-    
+  
     kolla_internal_vip_address: 192.168.1.150 <- This has to be a virtual IP
     network_interface: eth1
     kolla_external_vip_address: 192.168.1.150 <- This has to be a virtual IP and can be different from the one above. In that case the external_vip_interface also needs to be different.
