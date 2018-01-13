@@ -61,8 +61,9 @@ The steps given below assume a **Centos 7.4** base host.
 1. Ensure the following parameters are set in contrail-kolla-ansible/etc/kolla/passwords.yml
    Refer to the contrail/ocata branch of contrail-kolla-ansible repo for an example [here](https://github.com/Juniper/contrail-kolla-ansible/blob/contrail/ocata/etc/kolla/passwords.yml)
 
-# Configure docker for insecure registry for the neutron_opencontrail_init_image_full nova_compute_opencontrail_init_image_full
-Make sure the file /etc/docker/daemon.json contains the following (if the file is not there, create it):
+# Configure docker for insecure registry 
+In order for the neutron_opencontrail_init_image_full nova_compute_opencontrail_init_image_full images to be pulled by docker,
+make sure the file /etc/docker/daemon.json contains the following (if the file is not there, create it):
 ```
 {
   "insecure-registries" : ["192.168.1.1:5000"]
