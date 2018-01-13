@@ -77,8 +77,11 @@ The steps given below assume a **Centos 7.4** base host.
 # Running the playbooks
 1. Run the top-level playbook as below which will run all the required playbooks. 
 ```shell
-    cd contrail-kolla-ansible/ansible && ansible-playbook -i inventory/all-in-one all.yml
+    cd contrail-kolla-ansible/ansible && ansible-playbook -i inventory/all-in-one all.yml 
 ```
+
+NOTE: There is no all.yml for pike yet. You need to run individual playbooks
+
 ## Or if you want more control by running each playbook sequentially as given below: 
 1. Run the bootstrap playbook to setup the host with the required packages etc. to launch the open stack containers
 ```shell
@@ -95,7 +98,8 @@ The steps given below assume a **Centos 7.4** base host.
      ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=deploy post-deploy.yml
 ```
 
-4. Run this playbook to install the open stack client packages.
-```shell
-    ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=deploy post-deploy-contrail.yml
+#Install the python openstack client on the host:
+
+```
+yum install python-openstackclient
 ```
