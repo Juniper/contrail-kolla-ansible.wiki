@@ -60,7 +60,7 @@
       ntpserver: 192.168.121.169
       domainsuffix: local
    ```
-5.Go to the  contrail-ansible-deployer directory and execute the command 
+5. Go to the  contrail-ansible-deployer directory and execute the command 
 
    ```
    ansible-playbook -i inventory/ playbooks/deploy.yml
