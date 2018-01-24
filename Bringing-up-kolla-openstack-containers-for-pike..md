@@ -51,7 +51,7 @@ In order for the neutron_opencontrail_init_image_full nova_compute_opencontrail_
 make sure the file /etc/docker/daemon.json contains the following (if the file is not there, create it):
 ```
 {
-  "insecure-registries" : ["192.168.1.1:5000"]
+  "insecure-registries" : ["192.168.121.21:5000"]
   }
 ```
 
