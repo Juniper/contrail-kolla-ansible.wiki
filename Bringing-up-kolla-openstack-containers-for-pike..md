@@ -8,7 +8,7 @@ The steps given below assume a **Centos 7.4** base host.
 
 3. Install Ansible 2.3 (centos by default will install 2.4 which does not work with kolla playbooks). Also the kolla playbooks require version 2.8 or greater of the jinja2 library.
 ```shell
-    yum -y install centos-release-openstack-ocata
+    yum -y install centos-release-openstack-pike
     yum -y install ansible-2.3.1.0
     yum -y install python-oslo-config
 ```
@@ -34,8 +34,8 @@ The steps given below assume a **Centos 7.4** base host.
     kolla_external_vip_interface: eth1
     neutron_plugin_agent: opencontrail
 
-    neutron_opencontrail_init_image_full: "192.168.1.1:5000/contrail-openstack-neutron-init:4.1.0.0-6-ocata"
-    nova_compute_opencontrail_init_image_full: "192.168.1.1:5000/contrail-openstack-compute-init:4.1.0.0-6-ocata"
+    neutron_opencontrail_init_image_full: "192.168.121.21:5000/contrail-openstack-neutron-init:4.1.0.0-8-pike"
+    nova_compute_opencontrail_init_image_full: "192.168.121.21:5000/contrail-openstack-compute-init:4.1.0.0-8-pike"
     enable_host_ntp: "no"
     opencontrail_api_server_ip: "192.168.1.60"
     opencontrail_api_server_port: "8082"
@@ -57,6 +57,8 @@ make sure the file /etc/docker/daemon.json contains the following (if the file i
 
 # Setting up the inventory
 1. Refer to the official kolla documentation [here to setup the inventory](https://docs.openstack.org/kolla-ansible/ocata/user/quickstart.html).
+
+   
 
 2. In case of nested VMS, the following is required to spawn VMs:
 ```shell
@@ -81,6 +83,16 @@ NOTE: There is no all.yml for pike yet. You need to run individual playbooks
 ```shell
     cd contrail-kolla-ansible/ansible
     ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=bootstrap-servers kolla-host.yml
+
+   After this step, please pull in the neutron-init and compute-init images from the docker registry ONLY if 
+   the docker registry is in a different server
+
+   neutron_init="contrail-openstack-neutron-init"
+   docker pull 192.168.121.21:5000/$neutron_init:4.1.0.0-8-centos7-pike
+   docker tag 192.168.121.21:5000/$neutron_init:4.1.0.0-8-centos7-pike $neutron_init:4.1.0.0-8-centos7-pike
+   compute_init="contrail-openstack-compute-init"
+   docker pull 192.168.121.21:5000/$compute_init:4.1.0.0-8-centos7-pike
+   docker tag 192.168.121.21:5000/$compute_init:4.1.0.0-8-centos7-pike $compute_init:4.1.0.0-8-centos7-pike
 ```
 
 2. Deploying the containers
