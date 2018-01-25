@@ -39,7 +39,7 @@
        analyticsdb:
        vrouter:
    ```
-4. Go to the ../contrail-ansible-deployer/inventory/group_vars/container_hosts.yml file and make the following modifications
+4. Go to the ../contrail-ansible-deployer/inventory/group_vars/all.yml file and make the following modifications
    ```
    BUILD_VMS: false
    CONFIGURE_VMS: true
