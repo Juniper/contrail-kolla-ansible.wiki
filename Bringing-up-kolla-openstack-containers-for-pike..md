@@ -68,6 +68,7 @@ make sure the file /etc/docker/daemon.json contains the following (if the file i
     cat /etc/kolla/config/nova/nova-compute.conf
     [libvirt]
     virt_type=qemu
+    cpu_mode = none
 ```
 
 # Running the playbooks
