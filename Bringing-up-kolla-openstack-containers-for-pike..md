@@ -61,9 +61,11 @@ The steps given below assume a **Centos 7.4** base host.
 In order for the neutron_opencontrail_init_image_full nova_compute_opencontrail_init_image_full images to be pulled by docker,
 make sure the file /etc/docker/daemon.json contains the following (if the file is not there, create it):
 ```
+mkdir -p /etc/docker
+vi daemon.json and put the following content there
 {
   "insecure-registries" : ["192.168.121.21:5000"]
-  }
+}
 ```
 
 # Setting up the inventory
