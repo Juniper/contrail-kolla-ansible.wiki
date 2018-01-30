@@ -34,11 +34,22 @@ The steps given below assume a **Centos 7.4** base host.
     kolla_external_vip_interface: eth1
     neutron_plugin_agent: opencontrail
 
-    neutron_opencontrail_init_image_full: "192.168.121.21:5000/contrail-openstack-neutron-init:4.1.0.0-8-pike"
-    nova_compute_opencontrail_init_image_full: "192.168.121.21:5000/contrail-openstack-compute-init:4.1.0.0-8-pike"
-    enable_host_ntp: "no"
-    opencontrail_api_server_ip: "192.168.1.60"
+    opencontrail_release: "4.1.0.0-8"
+    opencontrail_docker_registry: "192.168.121.21:5000"
+    opencontrail_api_server_ip: "192.168.1.50"
     opencontrail_api_server_port: "8082"
+    enable_openvswitch: "no"
+    enable_neutron_bgp_dragent: "no"
+    enable_neutron_dvr: "no"
+    enable_neutron_lbaas: "no"
+    enable_neutron_fwaas: "no"
+    enable_neutron_qos: "no"
+    enable_neutron_agent_ha: "no"
+    enable_neutron_vpnaas: "no"
+    enable_neutron_sfc: "no"
+    enable_host_ntp: "no"
+    neutron_opencontrail_init_image_full: "contrail-openstack-neutron-init:4.1.0.0-8-centos7-pike"
+    nova_compute_opencontrail_init_image_full: "contrail-openstack-compute-init:4.1.0.0-8-centos7-pike"
 
 ```
 
