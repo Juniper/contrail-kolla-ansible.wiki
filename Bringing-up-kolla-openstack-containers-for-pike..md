@@ -11,6 +11,7 @@ The steps given below assume a **Centos 7.4** base host.
     yum -y install centos-release-openstack-pike
     yum -y install ansible-2.3.1.0
     yum -y install python-oslo-config
+    yum -y install git
 ```
 4. This is required for "keepalived" to work:
 ```shell
