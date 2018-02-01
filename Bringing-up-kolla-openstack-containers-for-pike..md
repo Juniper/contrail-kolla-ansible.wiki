@@ -27,6 +27,8 @@ The steps given below assume a **Centos 7.4** base host.
 
     # Refer to https://github.com/Juniper/contrail-kolla-ansible/blob/stable/ocata/ansible/group_vars/all.yml for explanations of each variable. Following parameters might need customization
   
+    kolla_base_distro: "centos"
+    kolla_install_type: "binary"
     kolla_internal_vip_address: 192.168.1.150 <- This has to be a virtual IP
     network_interface: eth1
     neutron_external_interface: "eth2"
