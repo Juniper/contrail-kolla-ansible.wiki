@@ -105,5 +105,5 @@ NOTE: There is no all.yml for pike yet. You need to run individual playbooks
 #Install the python openstack client on the host:
 
 ```
-yum install python-openstackclient
+yum install -y python-openstackclient
 ```
