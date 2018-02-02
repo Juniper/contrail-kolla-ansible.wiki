@@ -88,9 +88,7 @@ NOTE: There is no all.yml for pike yet. You need to run individual playbooks
     cd contrail-kolla-ansible/ansible
     ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=bootstrap-servers kolla-host.yml
 
-   After this step, please pull in the neutron-init and compute-init images from the docker registry ONLY if 
-   the docker registry is in a different server
-
+   After this step, please pull in the neutron-init and compute-init images from the opencontrailnightly
    docker pull opencontrailnightly/contrail-openstack-neutron-init
    docker pull opencontrailnightly/contrail-openstack-compute-init
 ```
