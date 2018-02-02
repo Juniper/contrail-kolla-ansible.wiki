@@ -63,17 +63,6 @@ The steps given below assume a **Centos 7.4** base host.
    of 'nova_ssh_key','kolla_ssh_key', 'keystone_ssh_key','bifrost_ssh_key'
    
 
-2. In case of nested VMS, the following is required to spawn VMs:
-```shell
-    mkdir -p /etc/kolla/config/nova/
-    vi /etc/kolla/config/nova/nova-compute.conf
-    ....
-    cat /etc/kolla/config/nova/nova-compute.conf
-    [libvirt]
-    virt_type=qemu
-    cpu_mode = none
-```
-
 # Running the playbooks
 1. Run the top-level playbook as below which will run all the required playbooks. 
 ```shell
