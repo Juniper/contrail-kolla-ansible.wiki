@@ -64,14 +64,6 @@ The steps given below assume a **Centos 7.4** base host.
    
 
 # Running the playbooks
-1. Run the top-level playbook as below which will run all the required playbooks. 
-```shell
-    cd contrail-kolla-ansible/ansible && ansible-playbook -i inventory/all-in-one all.yml 
-```
-
-NOTE: There is no all.yml for pike yet. You need to run individual playbooks
-
-## Or if you want more control by running each playbook sequentially as given below: 
 1. Run the bootstrap playbook to setup the host with the required packages etc. to launch the open stack containers
 ```shell
     cd contrail-kolla-ansible/ansible
