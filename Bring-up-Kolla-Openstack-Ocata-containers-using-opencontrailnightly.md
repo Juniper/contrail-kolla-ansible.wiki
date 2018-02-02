@@ -58,6 +58,7 @@ The steps given below assume a **Centos 7.4** base host.
 # Setting required passwords
 1. Ensure the following parameters are set in contrail-kolla-ansible/etc/kolla/passwords.yml
    Refer to the contrail/ocata branch of contrail-kolla-ansible repo for an example [here].(https://github.com/Juniper/contrail-kolla-ansible/blob/contrail/ocata/etc/kolla/passwords.yml)
+
    Generate the keys using ssh-keygen and make sure you copy your public key in the public key sections
    of 'nova_ssh_key','kolla_ssh_key', 'keystone_ssh_key','bifrost_ssh_key'
    
