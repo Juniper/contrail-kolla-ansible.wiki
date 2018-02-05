@@ -48,9 +48,13 @@ The steps given below assume a **Centos 7.4** base host.
     neutron_plugin_agent: opencontrail
     enable_haproxy: "no"   <--- This is required if a virtual IP is not required for the kolla_internal_vip_address and you have specified an interface IP.
     rabbitmq_user: openstack
+
+    #Override the following variables to point to the latest build of the neutron-init and compute-init containers. These containers provide the required binaries and the contrail neutron plugin and compute packages.
+    neutron_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-neutron-init:master-20180131150536-centos7-ocata"
+    nova_compute_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-compute-init:master-20180131150536-centos7-ocata"
 ```
 # Setting up the inventory
-1. Refer to the official kolla documentation [here to setup the inventory](https://docs.openstack.org/kolla-ansible/ocata/user/quickstart.html).
+1. Refer to the official kolla documentation [here to setup the inventory](https://docs.openstack.org/kolla-ansible/ocata/user/quickstart.html#deploy-kolla).
 
 2. In case of nested VMS, the following is required to spawn VMs:
 ```shell
@@ -67,6 +71,9 @@ The steps given below assume a **Centos 7.4** base host.
 ```shell
     cd contrail-kolla-ansible/ansible && ansible-playbook -i inventory/all-in-one all.yml
 ```
+   
+   **NOTE**: In case of a multi-node installation, the inventory will be "multi-node" so substitute all-in-one with multi-node in the above command. Refer to the [Ocata deployment guide to setup appropriate inventory files](https://docs.openstack.org/kolla-ansible/ocata/user/quickstart.html#deploy-kolla)
+
 ## Or if you want more control by running each playbook sequentially as given below: 
 1. Run the bootstrap playbook to setup the host with the required packages etc. to launch the open stack containers
 ```shell
@@ -87,3 +94,5 @@ The steps given below assume a **Centos 7.4** base host.
 ```shell
     ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=deploy post-deploy-contrail.yml
 ```
+
+5. Finally, to deploy the contrail microservices, refer to this [README from the contrail-ansible-deployer git repository.](https://github.com/Juniper/contrail-ansible-deployer/blob/master/README.md).
