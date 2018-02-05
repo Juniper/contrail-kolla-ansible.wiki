@@ -96,4 +96,5 @@ The steps given below assume a **Centos 7.4** base host.
     ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=deploy post-deploy-contrail.yml
 ```
 
-5. Finally, to deploy the contrail microservices, refer to this [README from the contrail-ansible-deployer git repository.](https://github.com/Juniper/contrail-ansible-deployer/blob/master/README.md).
+# Deploying the Contrail Micro Services
+Finally, to deploy the contrail microservices, refer to this [README from the contrail-ansible-deployer git repository.](https://github.com/Juniper/contrail-ansible-deployer/blob/master/README.md).
