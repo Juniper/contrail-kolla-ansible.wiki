@@ -26,10 +26,10 @@ The steps given below assume a **Centos 7.4** base host.
 ```yaml
     # This is the IP address where contrail services are running - will be used to configure the contrail neutron plugin
     contrail_api_interface_address: 192.168.1.50
-    # The kolla containers from 4.1 build 8 are pushed into the following registry with the following image tag format - 10.84.22.43:5000/kolla/ubuntu-binary-<service>:4.0.0 So retain the following 5 parameters
-    docker_registry: satellite.englab.juniper.net:5443
+
+    # The kolla containers from stable/ocata use tag 4.0.0 in the dockerhub. For latest(nightly?) containers, this can be changed to "ocata", but it might not be stable.
     docker_namespace: kolla
-    kolla_base_distro: ubuntu
+    kolla_base_distro: centos
     kolla_install_type: binary    
     openstack_release: 4.0.0
 
@@ -57,7 +57,7 @@ The steps given below assume a **Centos 7.4** base host.
 # Setting up the inventory
 1. Refer to the official kolla documentation [here to setup the inventory](https://docs.openstack.org/kolla-ansible/ocata/user/quickstart.html#deploy-kolla).
 
-2. In case of nested VMS, the following is required to spawn VMs:
+2. In case of nested VMS, the following is required on compute hosts to spawn VMs:
 ```shell
     mkdir -p /etc/kolla/config/nova/
     vi /etc/kolla/config/nova/nova-compute.conf
